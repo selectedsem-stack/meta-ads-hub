@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Marketing API ואוטומציה | מרכז ידע Meta Ads</title>
+<meta name="description" content="שיעור 29 מתוך 30. מה אפשר לעשות תוכניתית, ומה חייב להישאר בידיים">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="מרכז ידע Meta Ads">
+<meta property="og:locale" content="he_IL">
+<meta property="og:title" content="Marketing API ואוטומציה">
+<meta property="og:description" content="שיעור 29 מתוך 30. מה אפשר לעשות תוכניתית, ומה חייב להישאר בידיים">
+<meta property="og:url" content="https://selectedsem-stack.github.io/meta-ads-hub/modules/29.html">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/hub.css">
+<script>
+(function(){var s=localStorage.getItem('mah-theme');
+if(!s){s=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}
+document.documentElement.setAttribute('data-theme',s);})();
+</script>
+</head>
+<body data-toc="1">
+<div id="progress"></div>
+<header class="topbar">
+<button id="themer" type="button" aria-label="החלפת מצב תצוגה">◐</button>
+<nav><a href="../index.html">מפת הידע</a><a href="../modules/01.html">מסלול הלמידה</a><a href="../glossary.html">מילון</a><a href="../reference/diagnostics.html">אבחון 4PI</a><a href="../reference/decision-rules.html">חוקי החלטה</a><a href="../reference/verification.html">מה מאומת</a></nav>
+<div class="brand"><a href="../index.html"><span class="dot"></span>Meta Ads Hub</a></div>
+</header>
+<main class="wrap">
+<p class="tags"><span class="chip brand">שיעור 29 מתוך 30</span><span class="chip neutral">חלק ו &middot; מקצועי ומתקדם</span><span class="chip lvl lvl-c">מתקדם</span></p>
+<h1>Marketing API ואוטומציה</h1>
+<p class="lede">מה אפשר לעשות תוכניתית, ומה חייב להישאר בידיים</p>
+<div class="callout ok"><p><b>&#10003; מה תדע בסוף השיעור</b></p><ul><li>מה נדרש כדי לקרוא נתוני חשבון בקוד</li><li>איזה שדה קריטי בלעדיו כל האבחון שגוי</li><li>איפה עובר הגבול בין מה שאפשר לאוטומט למה שלא</li></ul><p class="prereq"><b>לפני השיעור הזה:</b> שיעור 21</p></div>
+<h2>הרשאה אחת, ורק היא</h2>
+<p class="tags"><span class="chip official">META FACT</span><span class="chip c-high">ודאות גבוהה</span></p><p>יש הרשאת קריאה בלבד והרשאת ניהול. לסורק תקינות ולדוחות נדרשת רק הראשונה. זו לא רק זהירות תפעולית אלא הגבלה טכנית: מפתח עם הרשאת קריאה פשוט אינו מסוגל לשנות דבר בחשבון.</p>
+<div class="callout warn"><p><b>דרגות גישה</b></p><p>ברירת המחדל מוגבלת בקצב ומיועדת לפיתוח בלבד. המעבר לדרגה מלאה דורש לפחות 500 קריאות ב-15 יום ושיעור שגיאות מתחת ל-15 אחוז. כלומר סריקה של עשרות לקוחות דורשת תכנון מראש ולא נפתחת ביום אחד.</p></div>
+<h2>הקריאה שמייצרת את כל האבחון</h2>
+<pre><code>GET /{ad-account-id}/insights
+  ?level=ad
+  &amp;time_increment=1
+  &amp;date_preset=last_30d
+  &amp;fields=ad_id,ad_name,spend,frequency,cpm,impressions,actions</code></pre>
+<div class="callout bad"><p><b>השדה שבלעדיו הכל שגוי</b></p><p>פירוק יומי הוא תנאי הכרחי. בלעדיו מקבלים תדירות מצטברת, וזה מדד אחר לגמרי. כל מטריצת האבחון של שיעור 21 תלויה בזה, וזו הטעות הסבירה ביותר במימוש.</p></div>
+<h2>עוד שתי נקודות מעשיות</h2>
+<ul><li>אין שדה בשם עלות לתוצאה. צריך לחלץ את סוג הפעולה שתואם למה שה-ad set מייעל אליו, מתוך מערך. זו נקודת הכשל השנייה</li><li>מגבלת הקצב היא 300 קריאות בשעה ועוד 40 לכל מודעה פעילה. כלומר דווקא חשבונות קטנים נחנקים מהר, והם רוב תיק הלקוחות. לכן קריאה אחת ברמת חשבון ולא לולאה על מודעות</li></ul>
+<h2>מה כדאי לאוטומט</h2>
+<div class="tablewrap"><table><thead><tr><th>המשימה</th><th>אפשר</th><th>למה</th></tr></thead><tbody><tr><td>ביקורת תקינות מול צ'קליסט</td><td>כן</td><td>עובדות בינאריות, אפס שיקול דעת</td></tr><tr><td>סיווג תפקיד לכל מודעה</td><td>כן</td><td>יחסי בתוך החשבון, לא דורש מספרי ייחוס</td></tr><tr><td>ניטור איכות מדידה</td><td>כן</td><td>חמישה מדדים רשמיים</td></tr><tr><td>לקבוע אם מספר טוב או רע</td><td>לא</td><td>אין מספרי ייחוס לשוק הישראלי, ואף מקור ידע לא ייתן אותם</td></tr><tr><td>שיפוט קריאטיב בעברית</td><td>לא</td><td>אין מקור, ואין ניסוי שנעשה</td></tr><tr><td>שינוי תקציב, כיבוי מודעה, השקה</td><td>לא</td><td>נשאר באישור אנושי בכוונה, ולא ממגבלה טכנית</td></tr></tbody></table></div>
+<div class="callout ok"><p><b>הגבול האמיתי</b></p><p>הוא לא בין מה שה-API מרשה למה שלא. הוא בין שיפוט יחסי לשיפוט מוחלט. השוואת מודעות בתוך חשבון עובדת מהיום הראשון. השאלה האם ה-CPL הזה טוב תיפתר רק כשיהיו מספרי ייחוס מהחשבונות שאנחנו מנהלים בפועל.</p></div>
+<div class="quizbox"><p class="qz-tag">&#10003; בדוק את עצמך</p><details class="quiz"><summary>למה לא לבקש הרשאת ניהול מלכתחילה, ליתר ביטחון</summary><p>כי אז טעות בקוד יכולה לשנות חשבון חי. הרשאת קריאה הופכת את הטעות הזו לבלתי אפשרית, ולא רק לא רצויה.</p></details><details class="quiz"><summary>מה יקרה אם תשכח את הפירוק היומי</summary><p>תקבל תדירות מצטברת ותסווג מודעות לפי מדד שגוי. כל האבחון יהיה שגוי בלי שתראה שגיאה.</p></details></div>
+<div class="callout"><p><b>&#9654; הצעד הבא בפועל</b></p><p>השיעור האחרון, וגם זה שמונע את רוב הנזק.</p></div>
+<div class="pager"><a href="28.html"><span class="lbl">&#8594; הקודם</span>מדידה מתקדמת</a><a href="30.html"><span class="lbl">הבא &#8592;</span>מדיניות, סיכונים ועבודה בסוכנות</a></div>
+<p class="footnote">נבנה אוטומטית מ-<code>data/*.json</code> ומ-<code>META-ADS-SYNTHESIS.md</code>. לא לערוך קבצי HTML ידנית.</p>
+</main>
+<script src="../assets/js/hub.js"></script>
+</body>
+</html>

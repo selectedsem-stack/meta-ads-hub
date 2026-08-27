@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>מדידה מתקדמת | מרכז ידע Meta Ads</title>
+<meta name="description" content="שיעור 28 מתוך 30. חמישה מדדים שהופכים ניטור מדידה לקריאה אחת">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="מרכז ידע Meta Ads">
+<meta property="og:locale" content="he_IL">
+<meta property="og:title" content="מדידה מתקדמת">
+<meta property="og:description" content="שיעור 28 מתוך 30. חמישה מדדים שהופכים ניטור מדידה לקריאה אחת">
+<meta property="og:url" content="https://selectedsem-stack.github.io/meta-ads-hub/modules/28.html">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/hub.css">
+<script>
+(function(){var s=localStorage.getItem('mah-theme');
+if(!s){s=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}
+document.documentElement.setAttribute('data-theme',s);})();
+</script>
+</head>
+<body data-toc="1">
+<div id="progress"></div>
+<header class="topbar">
+<button id="themer" type="button" aria-label="החלפת מצב תצוגה">◐</button>
+<nav><a href="../index.html">מפת הידע</a><a href="../modules/01.html">מסלול הלמידה</a><a href="../glossary.html">מילון</a><a href="../reference/diagnostics.html">אבחון 4PI</a><a href="../reference/decision-rules.html">חוקי החלטה</a><a href="../reference/verification.html">מה מאומת</a></nav>
+<div class="brand"><a href="../index.html"><span class="dot"></span>Meta Ads Hub</a></div>
+</header>
+<main class="wrap">
+<p class="tags"><span class="chip brand">שיעור 28 מתוך 30</span><span class="chip neutral">חלק ו &middot; מקצועי ומתקדם</span><span class="chip lvl lvl-c">מתקדם</span></p>
+<h1>מדידה מתקדמת</h1>
+<p class="lede">חמישה מדדים שהופכים ניטור מדידה לקריאה אחת</p>
+<div class="callout ok"><p><b>&#10003; מה תדע בסוף השיעור</b></p><ul><li>לאבחן מדידה שבורה במקום לנחש</li><li>מה זה ציון איכות ההתאמה ומה הוא לא</li><li>מה לבדוק ראשון בכל חשבון קיים</li></ul><p class="prereq"><b>לפני השיעור הזה:</b> שיעור 09</p></div>
+<h2>חמישה מדדים רשמיים</h2>
+<p class="tags"><span class="chip official">META FACT</span><span class="chip c-high">ודאות גבוהה</span></p><p>למטא יש ממשק שמחזיר מדדי אבחון לאיכות המדידה של כל <a class="gl" href="../glossary.html#GL-006" title="המכולה שאליה נכנסים כל אירועי ההמרה של העסק, מכל מקור: Pixel, שרת, אפליקציה, אופליין או העלאת קובץ">dataset</a>. זה הופך שאלה שנשמעה תמיד כמו תחושה למספר.</p>
+<div class="tablewrap"><table><thead><tr><th>המדד</th><th>מה הוא מגלה</th></tr></thead><tbody><tr><td>ציון איכות ההתאמה, EMQ</td><td>עד כמה פרטי הלקוח שנשלחים מהשרת מצליחים להתאים אירוע לחשבון מטא. ציון מתוך 10, מחושב בזמן אמת, לאירועי אתר בלבד</td></tr><tr><td>ההמרות הנוספות, <a class="gl" href="../glossary.html#GL-108" title="המרות נוספות שנספרו. כמה המרות נוספות נספרו בזכות הפעלת CAPI לצד ה-Pixel">acr</a></td><td>כמה המרות נספרו בזכות שליחה מהשרת, מעבר למה שהפיקסל תפס</td></tr><tr><td>כיסוי אירועים</td><td>ממוצע שבעה ימים של אחוז אירועי הפיקסל שמכוסים גם מהשרת</td></tr><tr><td>משוב מפתחות הדדופליקציה</td><td>אחוז האירועים שהתקבלו עם מפתח תקין, משני הצדדים</td></tr><tr><td>טריות הנתונים</td><td>ההשהיה בין מועד האירוע לקבלתו אצל מטא</td></tr></tbody></table></div>
+<div class="callout bad"><p><b>הבדיקה הראשונה בכל חשבון קיים</b></p><p>משוב מפתחות הדדופליקציה. אם הוא נמוך, מטא סופרת המרות פעמיים, מספר הלידים שדיווחת ללקוח בחודשים האחרונים מנופח, וגם האלגוריתם לומד מנתונים שגויים. זו לא תקלה נדירה.</p></div>
+<h2>מה EMQ הוא, ומה הוא לא</h2>
+<div class="callout warn"><p><b>אין ציון יעד רשמי</b></p><p>מטא אינה קובעת סף, והדוגמאות בתיעוד שלה מציגות ציונים של 6.2 ו-7.2. כל יעד שמסתובב בשוק, כולל שמונה ומעלה, הוא נורמת שוק ולא דרישה של הפלטפורמה. אל תציג אותו ללקוח ככזה.</p></div>
+<p>מה שכן תקף: זהו מדד יחסי מצוין. ציון שעולה אחרי שהוספת פרמטר מוכיח שהפרמטר עזר, בלי שתצטרך לדעת מהו סף מוחלט. ומגמת ירידה לאורך זמן היא ממצא אמיתי.</p>
+<h2>מה שמטא לא אומרת</h2>
+<div class="callout bad"><p><b>ההנחה שכל התחום נשען עליה</b></p><p>אין שום אמירה רשמית שיותר אירועים מיתרגמים ללמידה מהירה יותר. זו הנחת היסוד של כל המומחים, והיא סבירה מאוד ואינה מתועדת. לסווג כהסקה ולא כעובדה, גם אם אתה עצמך מאמין בה.</p></div>
+<h2>ומה שכן אפשר להזרים</h2>
+<p class="tags"><span class="chip official">META FACT</span><span class="chip c-high">ודאות גבוהה</span></p><p>יש שדה רשמי להזרמת ערך לקוח חזוי לאורך זמן, ברמת האירוע ובזמן אמת. זה נתיב טוב יותר מהעלאת רשימה עם עמודת ערך, שהיא סטטית. התיעוד מגדיר שהשדה קיים, ואינו מסביר איך מטא משתמשת בו, אז אל תבטיח ללקוח תוצאה.</p>
+<div class="example"><p class="ex-tag">&#9679; מרפאת שיניים בכפר סבא</p><p>בדיקת המדידה של המרפאה מגלה משוב מפתחות נמוך, כי המפתח שנשלח מהשרת אינו זהה לזה שבדפדפן.</p><p>כלומר חלק מהלידים נספרו פעמיים. ה-CPL האמיתי גבוה ממה שדיווחנו.</p><p>זו שיחה לא נעימה עם הלקוח, ועדיף ליזום אותה מאשר שהוא יגלה לבד שהמספרים לא מסתדרים עם מה שהוא סופר.</p></div>
+<div class="quizbox"><p class="qz-tag">&#10003; בדוק את עצמך</p><details class="quiz"><summary>EMQ של 6.4. טוב או רע</summary><p>אי אפשר לדעת. אין סף רשמי. מה שכן אפשר: לשפר פרמטר, לראות אם הציון עולה, ולעקוב אחרי מגמה לאורך זמן.</p></details><details class="quiz"><summary>התקנת CAPI ומספר הלידים קפץ פי שניים. מה בודקים</summary><p>משוב מפתחות הדדופליקציה. הקפיצה כמעט תמיד ספירה כפולה ולא שיפור.</p></details></div>
+<div class="callout"><p><b>&#9654; הצעד הבא בפועל</b></p><p>המדידה תקינה. השיעור הבא הוא איך מגיעים לכל זה בלי לפתוח ממשק.</p></div>
+<div class="pager"><a href="27.html"><span class="lbl">&#8594; הקודם</span>כשכלל האיחוד לא חל</a><a href="29.html"><span class="lbl">הבא &#8592;</span>Marketing API ואוטומציה</a></div>
+<p class="footnote">נבנה אוטומטית מ-<code>data/*.json</code> ומ-<code>META-ADS-SYNTHESIS.md</code>. לא לערוך קבצי HTML ידנית.</p>
+</main>
+<script src="../assets/js/hub.js"></script>
+</body>
+</html>

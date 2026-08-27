@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>אבחון 4PI | מרכז ידע Meta Ads</title>
+<meta name="description" content="קורס Meta Ads מלא בעברית. 30 שיעורים מרמת מתחיל ועד ניהול חשבונות, בנוי ממקורות מומחים ומאומת מול התיעוד הרשמי של מטא.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="מרכז ידע Meta Ads">
+<meta property="og:locale" content="he_IL">
+<meta property="og:title" content="אבחון 4PI">
+<meta property="og:description" content="קורס Meta Ads מלא בעברית. 30 שיעורים מרמת מתחיל ועד ניהול חשבונות, בנוי ממקורות מומחים ומאומת מול התיעוד הרשמי של מטא.">
+<meta property="og:url" content="https://selectedsem-stack.github.io/meta-ads-hub/">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/hub.css">
+<script>
+(function(){var s=localStorage.getItem('mah-theme');
+if(!s){s=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}
+document.documentElement.setAttribute('data-theme',s);})();
+</script>
+</head>
+<body>
+<div id="progress"></div>
+<header class="topbar">
+<button id="themer" type="button" aria-label="החלפת מצב תצוגה">◐</button>
+<nav><a href="../index.html">מפת הידע</a><a href="../modules/01.html">מסלול הלמידה</a><a href="../glossary.html">מילון</a><a href="../reference/diagnostics.html" aria-current="page">אבחון 4PI</a><a href="../reference/decision-rules.html">חוקי החלטה</a><a href="../reference/verification.html">מה מאומת</a></nav>
+<div class="brand"><a href="../index.html"><span class="dot"></span>Meta Ads Hub</a></div>
+</header>
+<main class="wrap">
+<h1>אבחון 4PI</h1>
+<p class="lede">כל ארבעת המדדים נקראים ביחס לשאר המודעות באותו חשבון, ולא מול benchmark חיצוני. זו הסיבה שהמטריצה פועלת גם בלי thresholds.json מלא</p>
+
+<div class="callout bad">
+<p><b>&#9888; שער חובה לפני כל סיווג: שער ההגשה</b></p>
+<p>האם המודעה קיבלה הגשה משמעותית. אסור לסווג כמודעה גרועה. הפעולה היא הפרדה לבדיקה, ולא החלפת קריאטיב</p>
+<p>הסף עצמו הוא <code>null</code>. ראו <a href="verification.html">מה מאומת</a>.</p>
+</div>
+
+<h2>ששת המצבים</h2>
+<div class="matrix"><div class="state ok"><h3>ראש משפך בריא</h3><p class="cat"><code>HEALTHY_TOF</code></p><div class="sig"><span>frequency: low</span><span>cpm: low</span><span>efficiency: low</span><span>spend: high</span></div><p class="act"><b>פעולה:</b> לא לגעת</p><p class="act"><b>&#9888;</b> כיבויה מייבשת את המשפך וכל השאר מתדרדר</p></div><div class="state ok"><h3>תחתית משפך בריאה</h3><p class="cat"><code>HEALTHY_BOF</code></p><div class="sig"><span>frequency: high</span><span>cpm: high</span><span>efficiency: high</span><span>spend: low</span></div><p class="act"><b>פעולה:</b> לא לכפות תקציב ולא לבודד</p><p class="act"><b>&#9888;</b> זו המודעה הכי טובה שלא מקבלת תקציב, וזה תקין</p></div><div class="state problem"><h3>פרוספקטינג כושל</h3><p class="cat"><code>FAILED_PROSPECTING</code></p><div class="sig"><span>frequency: low</span><span>cpm: high</span><span>efficiency: low</span><span>spend: any</span></div><p class="act"><b>פעולה:</b> קריאטיב חדש דרך בדיקה מבודדת</p><p class="act"><b>&#9888;</b> בעיית קריאטיב, לא בעיית קהל</p></div><div class="state problem"><h3>תחתית משפך כושלת</h3><p class="cat"><code>FAILED_BOF</code></p><div class="sig"><span>frequency: high</span><span>cpm: high</span><span>efficiency: low</span><span>spend: any</span></div><p class="act"><b>פעולה:</b> לטפל בהצעה ובהתנגדויות, לא בקריאטיב</p></div><div class="state warning"><h3>מושכת קהל לא רלוונטי</h3><p class="cat"><code>TOO_GOOD_AT_PROSPECTING</code></p><div class="sig"><span>frequency: very_low</span><span>cpm: very_low</span><span>efficiency: very_low</span><span>spend: all</span></div><p class="act"><b>פעולה:</b> לצמצם את ההבטחה במודעה כך שתסנן</p></div><div class="state warning"><h3>אין ראש משפך</h3><p class="cat"><code>NO_TOF</code></p><div class="sig"><span>frequency: high</span><span>cpm: high</span><span>efficiency: good_but_breaks_on_budget</span><span>spend: any</span></div><p class="act"><b>פעולה:</b> להוסיף קריאטיב פרוספקטינג לפני שמעלים תקציב</p></div></div>
+
+<h2>מיפוי ל-Marketing API</h2>
+<div class="tablewrap"><table><thead><tr><th>המדד</th><th>השדה</th></tr></thead><tbody><tr><td>spend</td><td><code>spend</code></td></tr><tr><td>frequency_daily</td><td><code>frequency + time_increment=1</code></td></tr><tr><td>cpm</td><td><code>cpm</code></td></tr><tr><td>cost_per_result</td><td><code>cost_per_action_type[action_type תואם ל-optimization_goal של ה-ad set]</code></td></tr></tbody></table></div>
+<div class="callout warn"><p>frequency + time_increment=1 - בלי <code>time_increment=1</code> מקבלים frequency מצטבר, וזה מדד אחר לגמרי.</p></div>
+
+<h2>הקריאה המלאה</h2>
+<pre><code>{
+  "level": "ad",
+  "time_increment": 1,
+  "date_preset": "last_30d",
+  "fields": "ad_id,ad_name,adset_id,spend,frequency,cpm,impressions,actions,cost_per_action_type"
+}</code></pre>
+<p class="footnote">נבנה אוטומטית מ-<code>data/*.json</code> ומ-<code>META-ADS-SYNTHESIS.md</code>. לא לערוך קבצי HTML ידנית.</p>
+</main>
+<script src="../assets/js/hub.js"></script>
+</body>
+</html>

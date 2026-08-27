@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>איך המערכת מחליטה מה להראות | מרכז ידע Meta Ads</title>
+<meta name="description" content="שיעור 03 מתוך 30. שלושה שלבים, ומשל אחד שמסביר את כולם">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="מרכז ידע Meta Ads">
+<meta property="og:locale" content="he_IL">
+<meta property="og:title" content="איך המערכת מחליטה מה להראות">
+<meta property="og:description" content="שיעור 03 מתוך 30. שלושה שלבים, ומשל אחד שמסביר את כולם">
+<meta property="og:url" content="https://selectedsem-stack.github.io/meta-ads-hub/modules/03.html">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/hub.css">
+<script>
+(function(){var s=localStorage.getItem('mah-theme');
+if(!s){s=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}
+document.documentElement.setAttribute('data-theme',s);})();
+</script>
+</head>
+<body data-toc="1">
+<div id="progress"></div>
+<header class="topbar">
+<button id="themer" type="button" aria-label="החלפת מצב תצוגה">◐</button>
+<nav><a href="../index.html">מפת הידע</a><a href="../modules/01.html">מסלול הלמידה</a><a href="../glossary.html">מילון</a><a href="../reference/diagnostics.html">אבחון 4PI</a><a href="../reference/decision-rules.html">חוקי החלטה</a><a href="../reference/verification.html">מה מאומת</a></nav>
+<div class="brand"><a href="../index.html"><span class="dot"></span>Meta Ads Hub</a></div>
+</header>
+<main class="wrap">
+<p class="tags"><span class="chip brand">שיעור 03 מתוך 30</span><span class="chip neutral">חלק א &middot; יסודות</span><span class="chip lvl lvl-a">מתחיל</span></p>
+<h1>איך המערכת מחליטה מה להראות</h1>
+<p class="lede">שלושה שלבים, ומשל אחד שמסביר את כולם</p>
+<div class="callout ok"><p><b>&#10003; מה תדע בסוף השיעור</b></p><ul><li>מה קורה בשלוש עשיריות השנייה שבין גלילה להצגת מודעה</li><li>מה ההבדל בין שלב האיתור, שלב הדירוג והמכרז</li><li>למה אתה לא באמת בוחר מי יראה את המודעה</li></ul><p class="prereq"><b>לפני השיעור הזה:</b> שיעור 02</p></div>
+<h2>הבעיה שמטא צריכה לפתור</h2>
+<p>אדם פותח את אינסטגרם. באותו רגע יש עשרות מיליוני מודעות פעילות בעולם שיכולות תיאורטית להופיע מולו, והמערכת צריכה לבחור אחת. בפחות משנייה. מיליארדי פעמים ביום.</p>
+<div class="callout ok"><p><b>משל הספרייה</b></p><p>דמיין ספרייה עם מיליארד ספרים, ואדם שנכנס אליה לשנייה אחת ואתה צריך לתת לו ספר שהוא יאהב. אי אפשר לקרוא מיליארד ספרים בשנייה, ולכן העבודה מתחלקת לשלושה שלבים.</p></div>
+<div class="tablewrap"><table><thead><tr><th>בעברית</th><th>באנגלית</th><th>מה קורה שם</th></tr></thead><tbody><tr><td>שלב האיתור</td><td><a class="gl" href="../glossary.html#GL-114" title="שלב האיתור. השלב הראשון במערכת. מצמצם מעשרות מיליוני מודעות מועמדות לכמה אלפים, לפני הדירוג">retrieval</a></td><td>שליפה מהירה וגסה של כמה אלפי מודעות שאולי מתאימות, מתוך עשרות מיליונים. אין כאן דיוק, יש כיסוי</td></tr><tr><td>שלב הדירוג</td><td><a class="gl" href="../glossary.html#GL-115" title="שלב הדירוג. השלב שאחרי ה-retrieval. מפעיל מודלים גדולים יותר על מה שנותר ומכריע מה יוצג">ranking</a></td><td>קריאה מדוקדקת של מה שנשלף, ודירוג לפי הסיכוי שהאדם הזה יגיב</td></tr><tr><td>המכרז</td><td><a class="gl" href="../glossary.html#GL-112" title="המכרז. המכרז שבו נקבע איזו מודעה תוצג לאדם מסוים ברגע מסוים">auction</a></td><td>בין המדורגים הגבוהים מנצח מי שמוכן לשלם הכי הרבה ביחס לסיכוי שהאדם יגיב</td></tr></tbody></table></div>
+<figure><svg viewBox="0 0 720 190" role="img" aria-label="retrieval מול ranking">
+<defs><marker id="a" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto">
+<path d="M0 0 L9 4.5 L0 9 z" fill="var(--ink-soft)"/></marker></defs>
+<rect x="18" y="52" width="170" height="84" rx="10" fill="var(--brand-soft)" stroke="var(--brand)"/>
+<text x="103" y="82" text-anchor="middle" font-size="14" font-weight="700" fill="var(--brand)">Retrieval</text>
+<text x="103" y="102" text-anchor="middle" font-size="12" fill="var(--ink-soft)">Andromeda</text>
+<text x="103" y="120" text-anchor="middle" font-size="11" fill="var(--ink-soft)">10M+ &#8594; ~1000s</text>
+<line x1="196" y1="94" x2="252" y2="94" stroke="var(--ink-soft)" stroke-width="2" marker-end="url(#a)"/>
+<rect x="260" y="52" width="170" height="84" rx="10" fill="var(--surface-2)" stroke="var(--line)"/>
+<text x="345" y="82" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)">Ranking</text>
+<text x="345" y="102" text-anchor="middle" font-size="12" fill="var(--ink-soft)">מודלים כבדים</text>
+<text x="345" y="120" text-anchor="middle" font-size="11" fill="var(--ink-soft)">מדרג את מה שנותר</text>
+<line x1="438" y1="94" x2="494" y2="94" stroke="var(--ink-soft)" stroke-width="2" marker-end="url(#a)"/>
+<rect x="502" y="52" width="170" height="84" rx="10" fill="var(--surface-2)" stroke="var(--line)"/>
+<text x="587" y="88" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)">Auction</text>
+<text x="587" y="110" text-anchor="middle" font-size="11" fill="var(--ink-soft)">מה שמוצג בפועל</text>
+<text x="360" y="28" text-anchor="middle" font-size="12.5" fill="var(--bad)" font-weight="600">Andromeda הוא השלב הראשון, לא המכרז</text>
+<text x="360" y="170" text-anchor="middle" font-size="11.5" fill="var(--ink-soft)">מצמצם את מאגר המודעות של כל המפרסמים בעולם, לפני שמישהו מדרג</text>
+</svg><figcaption>היכן Andromeda יושב במערכת</figcaption></figure>
+<h2>המכרז אינו מכירה פומבית רגילה</h2>
+<p class="tags"><span class="chip official">META FACT</span><span class="chip c-high">ודאות גבוהה</span></p><p>לא מנצח מי שמשלם הכי הרבה. מנצח מי שהמכפלה של ההצעה שלו בסיכוי שהאדם יגיב היא הגבוהה ביותר. לכן מודעה טובה יכולה לנצח מודעה עם תקציב גדול פי חמישה.</p>
+<div class="callout ok"><p>זו הבשורה הכי טובה למפרסם קטן. אתה לא יכול להתחרות בתקציב של רשת ארצית, ואתה כן יכול להתחרה בקריאטיב. המערכת מתגמלת רלוונטיות, לא כיס.</p></div>
+<h2>המילה recall, ולמה תשמע אותה</h2>
+<p>recall מודד כמה מהמודעות המתאימות באמת נשלפו בשלב האיתור. אם ספר מצוין נשאר על המדף ואיש לא ראה אותו, ה-recall נמוך. זה המדד שמטא אומרת שהיא שיפרה ב-6 אחוזים, ובשיעור הבא נראה בדיוק איך.</p>
+<h2>המסקנה שאתה לוקח מכאן</h2>
+<div class="callout bad"><p><b>אתה לא בוחר מי יראה</b></p><p>אתה מזין למערכת חומר טוב, אומר לה מה נחשב הצלחה בעיניך, ומגדיר כמה אילוצים קשיחים. היא בוחרת. כל שיעור אחר בקורס הזה נגזר מהמשפט הזה, כולל השיעורים על קהל ועל תקציב.</p></div>
+<div class="quizbox"><p class="qz-tag">&#10003; בדוק את עצמך</p><details class="quiz"><summary>מודעה שלך לא מקבלת חשיפות בכלל. באיזה שלב היא נתקעה</summary><p>כמעט תמיד בשלב האיתור או בדירוג, כלומר היא לא הגיעה למכרז. הסיבה יכולה להיות קריאטיב חלש, ויכולה להיות סיבה אחרת לגמרי שנראה בשיעור 21. אל תסיק מיד שהיא גרועה.</p></details><details class="quiz"><summary>האם העלאת תקציב תגרום למודעה חלשה לנצח במכרז</summary><p>לא בהכרח. המכרז מכפיל את ההצעה בסיכוי שהאדם יגיב. אם הסיכוי נמוך, תקציב גדול קונה חשיפות יקרות ולא תוצאות.</p></details></div>
+<div class="callout"><p><b>&#9654; הצעד הבא בפועל</b></p><p>שמור את משל הספרייה. בשיעור הבא נכנס בדיוק לשלב הראשון, ושם יושב <a class="gl" href="../glossary.html#GL-131" title="מנוע האיתור של מטא. מערכת למידת מכונה של מטא לשלב ה-retrieval. מצמצמת מעשרות מיליוני מודעות לכמה אלפים לפני הדירוג">Andromeda</a>.</p></div>
+<div class="pager"><a href="02.html"><span class="lbl">&#8594; הקודם</span>המבנה: שלוש רמות ולא יותר</a><a href="04.html"><span class="lbl">הבא &#8592;</span>Andromeda: מה זה, מה השתנה, ומה זה אומר לך</a></div>
+<p class="footnote">נבנה אוטומטית מ-<code>data/*.json</code> ומ-<code>META-ADS-SYNTHESIS.md</code>. לא לערוך קבצי HTML ידנית.</p>
+</main>
+<script src="../assets/js/hub.js"></script>
+</body>
+</html>

@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Conversions API: למה, ואיך מתחילים | מרכז ידע Meta Ads</title>
+<meta name="description" content="שיעור 09 מתוך 30. אותם אירועים, הפעם מהשרת">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="מרכז ידע Meta Ads">
+<meta property="og:locale" content="he_IL">
+<meta property="og:title" content="Conversions API: למה, ואיך מתחילים">
+<meta property="og:description" content="שיעור 09 מתוך 30. אותם אירועים, הפעם מהשרת">
+<meta property="og:url" content="https://selectedsem-stack.github.io/meta-ads-hub/modules/09.html">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/hub.css">
+<script>
+(function(){var s=localStorage.getItem('mah-theme');
+if(!s){s=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}
+document.documentElement.setAttribute('data-theme',s);})();
+</script>
+</head>
+<body data-toc="1">
+<div id="progress"></div>
+<header class="topbar">
+<button id="themer" type="button" aria-label="החלפת מצב תצוגה">◐</button>
+<nav><a href="../index.html">מפת הידע</a><a href="../modules/01.html">מסלול הלמידה</a><a href="../glossary.html">מילון</a><a href="../reference/diagnostics.html">אבחון 4PI</a><a href="../reference/decision-rules.html">חוקי החלטה</a><a href="../reference/verification.html">מה מאומת</a></nav>
+<div class="brand"><a href="../index.html"><span class="dot"></span>Meta Ads Hub</a></div>
+</header>
+<main class="wrap">
+<p class="tags"><span class="chip brand">שיעור 09 מתוך 30</span><span class="chip neutral">חלק ב &middot; הקמה</span><span class="chip lvl lvl-b">בינוני</span></p>
+<h1>Conversions API: למה, ואיך מתחילים</h1>
+<p class="lede">אותם אירועים, הפעם מהשרת</p>
+<div class="callout ok"><p><b>&#10003; מה תדע בסוף השיעור</b></p><ul><li>למה זה לא תחליף לפיקסל אלא תוספת לו</li><li>מה זו דדופליקציה ולמה בלעדיה המספרים מנופחים</li><li>מה שובר את זה דווקא אצל לקוח ישראלי</li></ul><p class="prereq"><b>לפני השיעור הזה:</b> שיעור 08</p></div>
+<h2>השאלה השגויה</h2>
+<p class="tags"><span class="chip official">META FACT</span><span class="chip c-high">ודאות גבוהה</span></p><p>מטא ממליצה במפורש להשתמש ב-Conversions API בנוסף לפיקסל, ולשלוח את אותם אירועים בשני הכלים, ואז לתת לה למחוק את הכפילויות. השאלה פיקסל או CAPI שגויה מיסודה. השאלה היא האם הדדופליקציה מוגדרת נכון.</p>
+<p>הסיבה: הדפדפן והשרת רואים דברים שונים על אותה המרה. כשהפיקסל נחסם, אירוע השרת מגיע ראשון וגם שורד. כך הכיסוי עולה בלי ספירה כפולה.</p>
+<h2>מה זה טכנית</h2>
+<p>השרת של הלקוח שולח למטא הודעה שאומרת: קרה אירוע בשם Lead, בזמן הזה, של האדם הזה. האירוע נקשר לאותו <a class="gl" href="../glossary.html#GL-006" title="המכולה שאליה נכנסים כל אירועי ההמרה של העסק, מכל מקור: Pixel, שרת, אפליקציה, אופליין או העלאת קובץ">dataset</a> ומעובד בדיוק כמו אירוע מהפיקסל.</p>
+<h2>דדופליקציה, הכללים המדויקים</h2>
+<div class="tablewrap"><table><thead><tr><th>מה</th><th>הכלל</th></tr></thead><tbody><tr><td>השיטה המומלצת</td><td>התאמה על <a class="gl" href="../glossary.html#GL-103" title="מזהה ייחודי שהמפרסם קובע לאירוע, ומאפשר למטא לזהות שאירוע הדפדפן ואירוע השרת הם אותו אירוע">event_id</a> יחד עם event_name. בדפדפן הם נקראים eventID ו-event, וחייבים להיות זהים</td></tr><tr><td>חלופה</td><td>event_name יחד עם fbp או external_id. עובדת רק כשהדפדפן שולח קודם והשרת אחריו</td></tr><tr><td>חלון הזמן</td><td>48 שעות מרגע שמטא קיבלה את האירוע הראשון</td></tr><tr><td>מי שורד</td><td>כשהתוכן זהה, מטא מעדיפה את האירוע שהתקבל ראשון</td></tr></tbody></table></div>
+<div class="callout bad"><p><b>מה קורה כשזה שבור</b></p><p>אם המפתחות לא תואמים, מטא סופרת את אותה המרה פעמיים. הדוח ללקוח מנפח את מספר הלידים, ה-CPL נראה טוב מהמציאות, והאלגוריתם לומד מנתונים שגויים. זו לא תקלה תיאורטית, זה הכשל הנפוץ בהטמעות.</p></div>
+<h2>איך מנפיקים גישה</h2>
+<p class="tags"><span class="chip official">META FACT</span><span class="chip c-high">ודאות גבוהה</span></p><p>מתוך <a class="gl" href="../glossary.html#GL-007" title="הממשק לניהול datasets, אירועים, הטמעות ואיכות מדידה">Events Manager</a>, בלשונית ההגדרות, יש אפשרות להנפיק <a class="gl" href="../glossary.html#GL-012" title="מפתח גישה. מפתח הגישה שמאפשר לקוד לפעול מול ה-API בשם החשבון">access token</a>, ומתוך לשונית הסקירה אפשר לנהל את האינטגרציה. מטא יוצרת בעצמה את האפליקציה ואת משתמש המערכת הנדרשים, ומציינת במפורש שהנתיב הזה אינו דורש תהליך אישור מולה.</p>
+<div class="callout ok"><p>זו נקודה מעשית חשובה: החסם להטמעת CAPI הוא צד הלקוח, כלומר האם יש מי שיגע בשרת. הוא לא צד מטא.</p></div>
+<h2>מה שובר את זה בישראל</h2>
+<div class="callout bad"><p><b>נרמול טלפון ואימייל</b></p><p>מטא דורשת טלפון עם קידומת מדינה, ואימייל באותיות קטנות ובלי רווחים, ושניהם מגובבים ב-SHA-256. רוב מערכות ה-CRM המקומיות שומרות טלפון בפורמט 05X בלי קידומת. זה שובר את ההתאמה בשקט, בלי הודעת שגיאה ובלי שום סימן בממשק. ותמיד לשלוח גם את המדינה, בערך il.</p></div>
+<p>מטא גם מגדירה צירופים שנחשבים אירוע לא תקין, וכולם מבוססים על מזהים דמוגרפיים בלבד. המסקנה: חייב מזהה ישיר, כלומר אימייל, טלפון או מזהה לקוח פנימי.</p>
+<div class="example"><p class="ex-tag">&#9679; מרפאת שיניים בכפר סבא</p><p>למרפאה יש מערכת זימון תורים. הטלפון שמור בה כ-0521234567.</p><p>כדי שזה יעבוד: להוסיף 972 ולהסיר את האפס לפני הגיבוב. בלי הצעד הזה CAPI יותקן, ידווח, ולא יתאים כמעט אף אירוע לאף אדם.</p></div>
+<div class="quizbox"><p class="qz-tag">&#10003; בדוק את עצמך</p><details class="quiz"><summary>לקוח שואל אם להחליף את הפיקסל ב-CAPI. מה התשובה</summary><p>לא להחליף, להוסיף. מטא ממליצה לשלוח את אותם אירועים בשניהם ולתת לה למחוק כפילויות. כך הכיסוי עולה.</p></details><details class="quiz"><summary>התקנת CAPI ומספר הלידים בדוח קפץ פי שניים. מה החשד הראשון</summary><p>שהדדופליקציה שבורה ומטא סופרת כל המרה פעמיים. לבדוק שה-event_id זהה בשני הצדדים. בשיעור 28 נראה איך מודדים את זה במספר.</p></details></div>
+<div class="callout"><p><b>&#9654; הצעד הבא בפועל</b></p><p>אם ללקוח יש מפתח, זה השבוע שבו מבקשים ממנו את זה. אם אין, זה עדיין ניתן דרך שותפי פלטפורמה, ונחזור לזה בשיעור 28.</p></div>
+<div class="pager"><a href="08.html"><span class="lbl">&#8594; הקודם</span>Dataset ו-Pixel: התקנה ואימות</a><a href="10.html"><span class="lbl">הבא &#8592;</span>איזה אירוע המרה לבחור</a></div>
+<p class="footnote">נבנה אוטומטית מ-<code>data/*.json</code> ומ-<code>META-ADS-SYNTHESIS.md</code>. לא לערוך קבצי HTML ידנית.</p>
+</main>
+<script src="../assets/js/hub.js"></script>
+</body>
+</html>
